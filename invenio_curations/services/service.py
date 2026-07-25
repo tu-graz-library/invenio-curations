@@ -118,6 +118,13 @@ class CurationRequestService:
         """Curations roles that can bypass the curation approvals."""
         return cast(list[str], current_app.config.get("CURATIONS_PRIVILEGED_ROLES"))
 
+    @property
+    def ignored_fields_for_reset(self) -> list[str]:
+        """A list of fields that shouldn't trigger resubmission of accepted requests."""
+        return cast(
+            list[str], current_app.config.get("CURATIONS_IGNORED_FIELDS_FOR_RESET", [])
+        )
+
     def get_review(
         self,
         identity: Identity,

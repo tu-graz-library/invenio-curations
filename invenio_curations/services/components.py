@@ -28,7 +28,7 @@ from . import CurationRequestService
 from .comment import CommentProcessor
 from .diff import DiffProcessor
 from .errors import CurationRequestNotAcceptedError
-from .utils import is_identity_privileged
+from .utils import delete_field_from_dict, is_identity_privileged
 
 
 def _get_curations_service() -> CurationRequestService:
@@ -254,6 +254,13 @@ class CurationComponent(ServiceComponent, ABC):
                 record=record,
             ),
         )
+
+        # Remove the ignored fields from both current & updated data to skip them
+        # (safe because these dictionaries are copies anyway)
+        for field_path in self.service.ignored_fields_for_reset:
+            delete_field_from_dict(current_data, field_path)
+            delete_field_from_dict(updated_data, field_path)
+
         # TODO: File updates are not picked up. File actions are handled in dedicated files service.
         #       Files service is not configurable per default and we can not add a component there.
         diff = dictdiffer.diff(current_data, updated_data)
