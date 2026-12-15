@@ -15,7 +15,7 @@ from invenio_rdm_records.services.permissions import (
     RDMRecordPermissionPolicy,
     RDMRequestsPermissionPolicy,
 )
-from invenio_records_permissions.generators import SystemProcess
+from invenio_records_permissions.generators import SameAs, SystemProcess
 from invenio_records_resources.services.files.generators import IfTransferType
 from invenio_records_resources.services.files.transfer import LOCAL_TRANSFER_TYPE
 from invenio_requests.services.generators import Creator, Receiver
@@ -135,8 +135,8 @@ class CurationRDMRequestsPermissionPolicy(RDMRequestsPermissionPolicy):
             else_=RDMRequestsPermissionPolicy.can_read,
         ),
     ]
-    can_create_comment = can_read
-    can_reply_comment = can_create_comment
+    can_create_comment = SameAs("can_read")
+    can_reply_comment = SameAs("can_create_comment")
 
     # Update submit to also allow record reviewers/managers for curation requests
     can_action_submit = RDMRequestsPermissionPolicy.can_action_submit + [
@@ -146,5 +146,5 @@ class CurationRDMRequestsPermissionPolicy(RDMRequestsPermissionPolicy):
     # Add new actions
     can_action_review = RDMRequestsPermissionPolicy.can_action_accept
     can_action_critique = RDMRequestsPermissionPolicy.can_action_accept
-    can_action_resubmit = can_action_submit
-    can_action_pending_resubmission = can_action_resubmit
+    can_action_resubmit = SameAs("can_action_submit")
+    can_action_pending_resubmission = SameAs("can_action_resubmit")
