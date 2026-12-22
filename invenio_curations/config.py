@@ -100,3 +100,6 @@ to allow admins to publish records without having to perform the extra steps nec
 for approval.
 Also used for creating rdm-records demo records in testing.
 """
+
+CURATIONS_IGNORED_FIELDS_FOR_RESET = ["metadata.publication_date", "metadata.version"]
+"""List of fields that should not trigger accepted requests to be reset."""

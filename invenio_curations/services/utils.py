@@ -37,3 +37,24 @@ def is_identity_privileged(privileged_roles: list[str], identity: Identity) -> b
         return any(role in privileged_roles for role in user.roles)
 
     return False
+
+
+def delete_field_from_dict(data: dict, field_path: str) -> None:
+    """Remove the field (in dotted-path notation) from the given dict."""
+    parts = field_path.split(".")
+    node = data
+
+    # Iterate over the path in the dictionary; exit early if the path can't be followed
+    # or we hit something other than a nested dictionary before the leaf
+    for part in parts[:-1]:
+        if not isinstance(node, dict):
+            return
+        elif part not in node:
+            return
+
+        node = node[part]
+
+    # Remove the field
+    *_, field_name = parts
+    if isinstance(node, dict) and field_name in node:
+        node.pop(field_name, None)
